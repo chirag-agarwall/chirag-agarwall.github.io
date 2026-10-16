@@ -233,7 +233,7 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:5px;back
         <h2 class="area-title">Explainable <em>AI</em></h2>
         <p class="area-desc">Making AI decisions transparent, interpretable, and actionable for real stakeholders — from concept-level explanations to interpretability agents. Our work spans concept explanations, mechanistic interpretability, model inspection, and interactive explanation interfaces across unimodal and multimodal systems.</p>
         <p class="area-desc">Our work investigates why LLM-generated explanations often appear plausible to humans but may fail to accurately reflect the model's decision-making process. By analyzing the trade-offs between faithfulness and plausibility, our work proposes strategies to improve explanation quality. Our studies have been cited in the <a href="https://cdn.openai.com/o1-system-card-20241205.pdf" target="_blank">OpenAI o1 System Card</a> and reveal fundamental limitations of current approaches in guaranteeing accurate reasoning paths.</p>
-        <p class="area-desc">A central thrust of our current work is <strong>multimodal explainability</strong>. We introduced <em>GridVQA-X</em> (ECCV'26), a controlled benchmark for evaluating whether multimodal explanation methods capture genuine cross-modal reasoning or exploit spurious shortcuts. Complementing this, our mechanistic analysis of Graph Language Models (<em>When Graph Tokens Sink</em>) reveals how graph information is actually encoded and routed inside LLM attention layers — showing that token saliency does not imply information carriage. Together with our survey <em>Rethinking Explainability in the Era of Multimodal AI</em>, these works chart a new evaluation paradigm for XAI in the frontier-model era.</p>
+        <p class="area-desc">A central thrust of our current work is <strong>multimodal explainability</strong>. We introduced <em>GridVQA-X</em> (ECCV'26), a controlled benchmark for evaluating whether multimodal explanation methods capture genuine cross-modal reasoning or exploit spurious shortcuts. Complementing this, our mechanistic analysis of Graph Language Models (<em>When Graph Tokens Sink</em>) reveals how graph information is actually encoded and routed inside LLM attention layers — showing that token saliency does not imply information carriage. Together with our perspective <em>Rethinking Explainability in the Era of Multimodal AI</em> (AAAI Magazine'26) and <em>MEA</em>, a reward-driven multi-agent system for generating faithful model explanations, these works chart a new evaluation paradigm for XAI in the frontier-model era.</p>
         <div class="area-tags">
           <span class="area-tag">Multimodal XAI</span>
           <span class="area-tag">Mechanistic Interpretability</span>
@@ -251,14 +251,14 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:5px;back
         <a href="https://arxiv.org/abs/2606.14740" class="paper-link" target="_blank">PDF →</a>
       </div>
       <div class="paper-card"><div class="paper-card-bar" style="background:var(--terracotta)"></div>
-        <div class="paper-thumb-wrap"><img src="./images/graphtokenssink.png" alt=""/><div class="paper-venue-badge">arXiv'26</div></div>
+        <div class="paper-thumb-wrap"><img src="./images/graphtokenssink.png" alt=""/><div class="paper-venue-badge">ICML'26 MI Workshop</div></div>
         <div class="paper-tag">Mechanistic Interpretability · GNNs</div>
         <div class="paper-title">When Graph Tokens Sink: A Mechanistic Analysis of Graph Language Models</div>
         <div class="paper-desc">Mechanistic study revealing how LLMs route graph information through attention — token saliency does not imply information carriage.</div>
         <a href="https://arxiv.org/abs/2606.03712" class="paper-link" target="_blank">PDF →</a>
       </div>
       <div class="paper-card"><div class="paper-card-bar" style="background:var(--turmeric)"></div>
-        <div class="paper-thumb-wrap"><img src="./images/rethinking.jpg" alt=""/><div class="paper-venue-badge">arXiv 2025</div></div>
+        <div class="paper-thumb-wrap"><img src="./images/rethinking.jpg" alt=""/><div class="paper-venue-badge">AAAI Magazine'26</div></div>
         <div class="paper-tag">Multimodal XAI · Survey</div>
         <div class="paper-title">Rethinking Explainability in the Era of Multimodal AI</div>
         <div class="paper-desc">A new evaluation framework for explanations across vision, language, and multimodal frontier models.</div>
@@ -294,6 +294,7 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:5px;back
           that reliably triggers specific behaviors. For example, a non-semantic phrase that appears benign to a naive user could consistently
           prompt the model to produce malicious code, posing a serious threat. Despite prior work on prompt engineering and adversarial attacks, a systematic, mechanistic
           understanding of how these vulnerabilities arise—and how to mitigate them—remains an open challenge, which we aim to explore in our work.</p>
+        <p class="area-desc">We also study the mechanisms behind safety interventions themselves — from what makes some data harder to <em>unlearn</em> than others (a circuit-guided difficulty metric, ACL Findings'26) to whether sparse autoencoders remain reliable interpretability tools under adversarial pressure.</p>
         <div class="area-tags">
           <span class="area-tag">Adversarial</span>
           <span class="area-tag">Certified Defense</span>
@@ -311,7 +312,7 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:5px;back
         <a href="https://arxiv.org/abs/2511.21737" class="paper-link" target="_blank">PDF →</a>
       </div>
       <div class="paper-card"><div class="paper-card-bar" style="background:var(--indigo-l)"></div>
-        <div class="paper-thumb-wrap"><img src="./images/sae.png" alt=""/><div class="paper-venue-badge">ACL'26</div></div>
+        <div class="paper-thumb-wrap"><img src="./images/sae.png" alt=""/><div class="paper-venue-badge">ACL Findings'26</div></div>
         <div class="paper-tag">Robustness · Sparse Autoencoders · Interpretability</div>
         <div class="paper-title">Towards Understanding the Robustness of Sparse Autoencoders</div>
         <div class="paper-desc">Studying how robust sparse autoencoders are as mechanistic interpretability tools under distribution shift and adversarial conditions.</div>
@@ -375,6 +376,53 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:5px;back
         <div class="paper-title">CURE-Med: Curriculum-Informed Reinforcement Learning for Multilingual Medical Reasoning</div>
         <div class="paper-desc">Improving multilingual medical reasoning in LLMs via curriculum-informed reinforcement learning across underrepresented languages.</div>
         <a href="https://cure-med.github.io/" class="paper-link" target="_blank" rel="noopener">Website →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="textile"></div>
+
+<!-- AREA 4: AI FOR SCIENCE & HEALTH -->
+<section class="section section-alt">
+  <div class="area-block reveal">
+    <div class="area-card">
+      <div class="area-img">
+        <img src="./images/pattern_4.png" alt="AI for science and health research" />
+      </div>
+      <div class="area-text">
+        <div class="area-num">04</div>
+        <h2 class="area-title">AI for Science &amp; <em>Health</em></h2>
+        <p class="area-desc">Trustworthy AI matters most where decisions carry real consequences. We bring our explainability and safety toolkit to scientific and clinical domains — asking not only whether frontier models perform well, but whether the mechanisms behind their predictions are scientifically meaningful and safe to act on.</p>
+        <p class="area-desc">In <strong>climate science</strong>, we introduced <em>SynopticBench</em> (Climate Informatics'26 Oral) to evaluate whether vision-language models can produce expert-quality weather forecast discussions, and we use mechanistic interpretability to probe how weather foundation models such as GraphCast represent atmospheric rivers (Spotlight, NeurIPS'26 Tackling Climate Change with ML Workshop). In <strong>healthcare</strong>, our work spans multilingual trustworthiness benchmarks for medical LLMs (<em>CLINIC</em>, ICML'26), multilingual medical reasoning, concept-guided graph neural networks for interpretable neuropsychiatric diagnosis, neuroimaging studies of autism (Cerebral Cortex'26), and interactive multimedia reporting in radiology (JIIM'26).</p>
+        <div class="area-tags">
+          <span class="area-tag">Climate AI</span>
+          <span class="area-tag">Medical LLMs</span>
+          <span class="area-tag">Neuroimaging</span>
+          <span class="area-tag">Scientific Interpretability</span>
+        </div>
+      </div>
+    </div>
+    <div class="papers-sub">
+      <div class="paper-card"><div class="paper-card-bar" style="background:var(--turmeric)"></div>
+        <div class="paper-thumb-wrap"><img src="./images/synoptic.png" alt=""/><div class="paper-venue-badge">Climate Informatics'26 Oral 🏆</div></div>
+        <div class="paper-tag">Climate · Vision-Language Models · Benchmark</div>
+        <div class="paper-title">SynopticBench: Evaluating Vision-Language Models on Generating Weather Forecast Discussions of the Future</div>
+        <div class="paper-desc">A benchmark testing whether VLMs can reason over weather maps to write synoptic-scale forecast discussions like expert meteorologists.</div>
+        <a href="https://arxiv.org/abs/2604.16451" class="paper-link" target="_blank" rel="noopener">PDF →</a>
+      </div>
+      <div class="paper-card"><div class="paper-card-bar" style="background:var(--teal)"></div>
+        <div class="paper-thumb-wrap"><img src="./images/pattern_1.png" alt=""/><div class="paper-venue-badge">NeurIPS'26 CCAI Spotlight 🏆</div></div>
+        <div class="paper-tag">Climate · Mechanistic Interpretability</div>
+        <div class="paper-title">Mechanistic Interpretability of Atmospheric Rivers in GraphCast</div>
+        <div class="paper-desc">Opening up a weather foundation model to find how it internally represents and propagates atmospheric rivers.</div>
+      </div>
+      <div class="paper-card"><div class="paper-card-bar" style="background:var(--terracotta)"></div>
+        <div class="paper-thumb-wrap"><img src="./images/clinic.jpg" alt=""/><div class="paper-venue-badge">ICML'26</div></div>
+        <div class="paper-tag">Healthcare · Multilingual · Trustworthiness</div>
+        <div class="paper-title">CLINIC: Evaluating Multilingual Trustworthiness in Language Models for Healthcare</div>
+        <div class="paper-desc">A multilingual benchmark measuring the truthfulness, fairness, safety, and robustness of LLMs on medical queries across languages.</div>
+        <a href="https://arxiv.org/abs/2512.11437" class="paper-link" target="_blank" rel="noopener">PDF →</a>
       </div>
     </div>
   </div>

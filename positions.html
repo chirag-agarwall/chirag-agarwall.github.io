@@ -71,6 +71,16 @@ nav.scrolled{background:rgba(245,237,224,.95);backdrop-filter:blur(16px);border-
 .btn-saffron{background:var(--saffron);color:var(--white)!important;padding:.8rem 2rem;border-radius:100px;font-size:.8rem;font-weight:600;letter-spacing:.04em;text-decoration:none!important;display:inline-block;transition:background .2s,transform .15s;}
 .btn-saffron:hover{background:var(--saffron-d);transform:translateY(-2px)}
 .pos-divider{height:1px;background:var(--rule);margin:0 2rem}
+/* Closed position: greyed-out content with a centered notice on top */
+.position-card.closed{position:relative;background:var(--sand-2,#ede0cc)}
+.position-card.closed:hover{box-shadow:none;transform:none}
+.pos-closed-content{filter:grayscale(1);opacity:.32;pointer-events:none;user-select:none}
+.pos-badge.closed{background:rgba(30,26,20,.06);color:var(--ink-3);border:1px solid var(--rule)}
+.pos-closed-notice{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:1.5rem}
+.pos-closed-box{max-width:440px;text-align:center;background:var(--white);border:1px solid var(--rule);border-top:3px solid var(--saffron);border-radius:14px;padding:1.6rem 1.8rem;box-shadow:0 14px 40px rgba(30,26,20,.12)}
+.pos-closed-eyebrow{font-size:.62rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--saffron-d);margin-bottom:.5rem}
+.pos-closed-title{font-family:'Cormorant Garamond',serif;font-size:1.45rem;font-weight:600;color:var(--ink);line-height:1.2;margin-bottom:.6rem}
+.pos-closed-text{font-size:.84rem;line-height:1.7;color:var(--ink-2)}
 /* Philosophy sidebar */
 .philosophy-card{background:var(--white);border:1px solid var(--rule);border-radius:16px;padding:2rem;position:sticky;top:6rem}
 .phil-eyebrow{font-size:.65rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--saffron);margin-bottom:.6rem}
@@ -171,16 +181,25 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:5px;back
     <div class="position-list">
 
       <!-- PhD -->
-      <div class="position-card">
+      <div class="position-card closed">
+        <div class="pos-closed-content" aria-hidden="true">
         <div class="pos-header">
           <div class="pos-title">Ph.D. Students</div>
-          <span class="pos-badge rolling">Rolling Admissions</span>
+          <span class="pos-badge closed">Not Recruiting</span>
         </div>
         <div class="pos-body">
           <p>We are always looking for motivated Ph.D. students to join our lab. If you are applying for Ph.D. positions at the <strong>UVA School of Data Science</strong> and interested in working with our lab, please fill out the interest form below.</p>
-          <p>If you are a <strong>current Ph.D. student at UVA</strong> interested in working at the intersection of Multimodal AI, Explainable AI, Mechanistic Interpretability, and AI Safety and Alignment for frontier models and agentic systems, email <a href="/cdn-cgi/l/email-protection#8cfdf6e9bffbe2ccfae5feebe5e2e5eda2e9e8f9" target="_blank" rel="noopener">Prof. Agarwal</a> directly with the subject line <em>"Ph.D. Student at UVA"</em> and include a brief description of your past and current research interests along with your CV.</p>
+          <p>If you are a <strong>current Ph.D. student at UVA</strong> interested in working at the intersection of Multimodal AI, Explainable AI, Mechanistic Interpretability, and AI Safety and Alignment for frontier models and agentic systems, email <a href="mailto:qze3wn@virginia.edu?subject=Ph.D.%20Student%20at%20UVA" tabindex="-1">Prof. Agarwal</a> directly with the subject line <em>"Ph.D. Student at UVA"</em> and include a brief description of your past and current research interests along with your CV.</p>
           <div class="pos-action">
-            <a href="https://forms.gle/MGWcP9gpiLm9DBeS7" class="btn-saffron" target="_blank">Complete Interest Form →</a>
+            <a href="https://forms.gle/MGWcP9gpiLm9DBeS7" class="btn-saffron" target="_blank" tabindex="-1">Complete Interest Form →</a>
+          </div>
+        </div>
+        </div>
+        <div class="pos-closed-notice" role="note">
+          <div class="pos-closed-box">
+            <div class="pos-closed-eyebrow">Ph.D. Admissions · Fall 2027</div>
+            <div class="pos-closed-title">Not recruiting new Ph.D. students this cycle</div>
+            <p class="pos-closed-text">Thank you for your interest in Aikyam Lab. We will not be taking new Ph.D. students this admissions cycle, so please do not fill out the interest form or email about Ph.D. positions. Our undergraduate, Master's, and collaboration opportunities below remain open.</p>
           </div>
         </div>
       </div>
@@ -195,8 +214,8 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:5px;back
         </div>
         <div class="pos-body">
           <p>We are actively recruiting undergraduate and Master's students affiliated with UVA who are excited about thesis research in trustworthy machine learning.</p>
-          <p><strong>Undergraduate thesis students:</strong> email <a href="/cdn-cgi/l/email-protection#25545f4016524b65534c57424c4b4c440b404150" target="_blank" rel="noopener">Prof. Agarwal</a> with the subject line <em>"Undergraduate Thesis Student at UVA"</em>, including a description of the topics you wish to pursue and your CV.</p>
-          <p><strong>Master's thesis students:</strong> email <a href="/cdn-cgi/l/email-protection#dfaea5baeca8b19fa9b6adb8b6b1b6bef1babbaa" target="_blank" rel="noopener">Prof. Agarwal</a> with the subject line <em>"Master's Thesis Student at UVA"</em>, including a brief description of the topics you're interested in and your CV.</p>
+          <p><strong>Undergraduate thesis students:</strong> email <a href="mailto:qze3wn@virginia.edu?subject=Undergraduate%20Thesis%20Student%20at%20UVA">Prof. Agarwal</a> with the subject line <em>"Undergraduate Thesis Student at UVA"</em>, including a description of the topics you wish to pursue and your CV.</p>
+          <p><strong>Master's thesis students:</strong> email <a href="mailto:qze3wn@virginia.edu?subject=Master%27s%20Thesis%20Student%20at%20UVA">Prof. Agarwal</a> with the subject line <em>"Master's Thesis Student at UVA"</em>, including a brief description of the topics you're interested in and your CV.</p>
         </div>
       </div>
 
@@ -208,7 +227,7 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:5px;back
         </div>
         <div class="pos-body">
           <p>We are open to collaborating with students and researchers already thinking about problems related to Trustworthy Machine Learning — including research at the training, inference, and evaluation pipeline of large-scale models. See the <a href="./research.html">Research page</a> for focus areas.</p>
-          <p>Please send an email to <a href="/cdn-cgi/l/email-protection#3f4e455a0c48517f49564d585651565e115a5b4a" target="_blank" rel="noopener">Prof. Agarwal</a> with the subject line <em>"Interested in Collaboration"</em>, along with your CV and a brief description of your research interests.</p>
+          <p>Please send an email to <a href="mailto:qze3wn@virginia.edu?subject=Interested%20in%20Collaboration">Prof. Agarwal</a> with the subject line <em>"Interested in Collaboration"</em>, along with your CV and a brief description of your research interests.</p>
           <p>We expect collaborating students and researchers to work with the group for <strong>at least 5 months</strong> and have some basic experience in ML/AI (e.g. coursework, demo projects, or online courses). Prior experience in trustworthy ML is not required — Prof. Agarwal believes in ground-up mentoring.</p>
         </div>
       </div>
@@ -250,7 +269,7 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:5px;back
   <div class="footer-mono">Data Science &amp; CS · Charlottesville, VA</div>
 </footer>
 
-<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+<script>
 
 window.addEventListener('scroll',()=>document.getElementById('mainNav').classList.toggle('scrolled',scrollY>50),{passive:true});
 const ro=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('visible');ro.unobserve(x.target);}});},{threshold:.05,rootMargin:'0px 0px 0px 0px'});

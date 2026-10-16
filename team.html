@@ -85,6 +85,7 @@ nav.scrolled{background:rgba(245,237,224,.95);backdrop-filter:blur(16px);border-
 .role-chip.postdoc{background:rgba(46,58,110,.1);color:var(--indigo);border:1px solid rgba(46,58,110,.25)}
 .role-chip.phd{background:rgba(46,127,158,.08);color:var(--teal);border:1px solid rgba(46,127,158,.22)}
 .role-chip.undergrad{background:rgba(180,92,56,.08);color:var(--terracotta);border:1px solid rgba(180,92,56,.22)}
+.role-chip.ms{background:rgba(212,160,48,.12);color:#8a6514;border:1px solid rgba(212,160,48,.35)}
 .team-role{font-size:.75rem;color:var(--ink-3);line-height:1.4}
 
 /* ALUMNI + SPONSORS (light bg) */
@@ -105,6 +106,7 @@ nav.scrolled{background:rgba(245,237,224,.95);backdrop-filter:blur(16px);border-
 .sponsor-grid{display:flex;flex-wrap:wrap;align-items:center;gap:2.5rem 5rem}
 .sponsor-logo{height:72px;object-fit:contain;filter:none;transition:transform .2s,opacity .2s;opacity:.9}
 .sponsor-logo:hover{transform:scale(1.05);opacity:1}
+.sponsor-logo.invert{filter:brightness(0)} /* white-only logos (e.g. MaceAI) */
 
 /* FOOTER */
 footer{background:var(--ink);padding:3.5rem 4rem;display:flex;justify-content:space-between;align-items:center;position:relative;z-index:1}
@@ -338,20 +340,6 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:5px;back
 
     <div class="team-card">
       <div class="team-avatar">
-        <img src="./images/nishitha.png" alt="Nishitha Khasnavis"/>
-        <div class="avatar-socials">
-          <a href="https://nishithakhasnavis.github.io/" class="social-btn" target="_blank"><i class="fa fa-globe"></i></a>
-          <a href="https://github.com/NishithaKhasnavis" class="social-btn" target="_blank"><i class="fa fa-github"></i></a>
-          <a href="https://www.linkedin.com/in/nishitha-khasnavis/" class="social-btn" target="_blank"><i class="fa fa-linkedin"></i></a>
-        </div>
-      </div>
-      <div class="team-name">Nishitha Khasnavis</div>
-      <span class="role-chip undergrad">Undergraduate</span>
-      <div class="team-role">UVA</div>
-    </div>
-
-    <div class="team-card">
-      <div class="team-avatar">
         <img src="./images/khai.png" alt="Khai-Nguyen Nguyen"/>
         <div class="avatar-socials">
           <a href="https://nkn002.github.io/" class="social-btn" target="_blank"><i class="fa fa-globe"></i></a>
@@ -366,19 +354,6 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:5px;back
 
     <div class="team-card">
       <div class="team-avatar">
-        <img src="./images/akash.jpg" alt="Akash Ghosh"/>
-        <div class="avatar-socials">
-          <a href="https://www.linkedin.com/in/akash-ghosh-4b199811a/" class="social-btn" target="_blank"><i class="fa fa-linkedin"></i></a>
-          <a href="https://scholar.google.co.in/citations?user=NWc6Pw8AAAAJ&hl=en" class="social-btn" target="_blank"><i class="fa fa-google"></i></a>
-        </div>
-      </div>
-      <div class="team-name">Akash Ghosh</div>
-      <span class="role-chip phd">PhD Student</span>
-      <div class="team-role">IIT-P</div>
-    </div>
-
-    <div class="team-card">
-      <div class="team-avatar">
         <img src="./images/sabrina.png" alt="Sabrina Sadiekh"/>
         <div class="avatar-socials">
           <a href="https://scholar.google.com/citations?hl=en&user=6l3xvj4AAAAJ" class="social-btn" target="_blank"><i class="fa fa-google"></i></a>
@@ -387,8 +362,26 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:5px;back
         </div>
       </div>
       <div class="team-name">Sabrina Sadiekh</div>
-      <span class="role-chip phd">MS Student</span>
+      <span class="role-chip ms">MS Student</span>
       <div class="team-role">HSE</div>
+    </div>
+
+    <div class="team-card">
+      <div class="team-avatar">
+        <img src="./images/lavanya.jpg" alt="Lavanya Joshi"/>
+      </div>
+      <div class="team-name">Lavanya Joshi</div>
+      <span class="role-chip undergrad">Undergraduate</span>
+      <div class="team-role">UVA</div>
+    </div>
+
+    <div class="team-card">
+      <div class="team-avatar">
+        <img src="./images/dailin.png" alt="Dailin Li"/>
+      </div>
+      <div class="team-name">Dailin Li</div>
+      <span class="role-chip undergrad">Undergraduate</span>
+      <div class="team-role">UVA</div>
     </div>
   </div>
 </div><!-- /team-section -->
@@ -402,6 +395,8 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:5px;back
     <div class="alumni-year-block">
       <div class="alumni-year">2026</div>
       <div class="alumni-item"><strong>Siddharth Betala</strong> — <em>Ph.D. Student at University of Washington</em></div>
+      <div class="alumni-item"><strong>Akash Ghosh</strong> — <em>Ph.D. Student · IIT Patna → Postdoc at Harvard</em></div>
+      <div class="alumni-item"><strong>Nishitha Khasnavis</strong> — <em>Undergraduate · UVA → Intern at Qualcomm</em></div>
     </div>
     <div class="alumni-year-block">
       <div class="alumni-year">2025</div>
@@ -431,6 +426,9 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:5px;back
     <img class="sponsor-logo" src="./images/capitalone.png" alt="Capital One"/>
     <img class="sponsor-logo" src="./images/thinking_machines.png" alt="Thinking Machines"/>
     <img class="sponsor-logo" src="./images/google-logo.png" alt="Google"/>
+    <img class="sponsor-logo" src="./images/NSF_logo.png" alt="National Science Foundation"/>
+    <img class="sponsor-logo" src="./images/hewlett-foundation.png" alt="William and Flora Hewlett Foundation"/>
+    <img class="sponsor-logo invert" src="./images/mace-logo.svg" alt="MaceAI"/>
   </div>
 </section>
 
