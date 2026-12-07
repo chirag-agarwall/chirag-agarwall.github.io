@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MapNLA · Can Natural Language Autoencoders Verbalize Visual Activations?</title>
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="description" content="One linear map, fitted on text phrases and no images, lets a frozen natural language autoencoder explain image regions inside a vision-language model.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Noto+Sans+Devanagari:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="textile"></div>
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="https://chirag-agarwall.github.io/" title="Aikyam Lab">
+      <img src="https://chirag-agarwall.github.io/images/aikyam_logo.jpg" alt="Aikyam Lab lotus logo">
+      <span><b>Aikyam Lab</b><small>ऐक्यम् — Oneness · University of Virginia</small></span>
+    </a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-in">
+    <h1>Can Natural Language Autoencoders Verbalize Visual Activations?</h1>
+    <p class="deck">Natural language autoencoders (NLAs) explain a language model's activations in text, but the released NLAs are trained on text activations of a single model. We find that one linear map, fitted on <span class="num" data-v="meta.n_train" data-f="int">12,534</span> text phrases and no images, lets a frozen NLA name the boxed object in <span class="num" data-v="recog_mean.mapnla" data-f="2">75.03</span>% of image regions across seven vision-language models (VLMs), compared to <span class="num" data-v="recog_mean.unaligned" data-f="2">21.45</span>% without it. A second map turns a one-word edit of an explanation into a steering direction that changes the answer of four Qwen VLMs in <span class="num" data-v="steer_mean.mapnla" data-f="1">25.0</span>% of regions.</p>
+    <p class="byline"><a href="https://nkn002.github.io/">Khai-Nguyen Nguyen</a> · <a href="https://chirag-agarwall.github.io/">Chirag Agarwal</a> · <a href="https://chirag-agarwall.github.io/">Aikyam Lab</a>, University of Virginia</p>
+    <p class="links">Paper · arXiv · Code</p>
+  </div>
+</section>
+
+<div class="cases-wrap" id="cases">
+  <figure class="fig">
+    <div class="cases">
+      <div class="case-tabs" role="tablist" aria-label="Cases" id="caseTabs"></div>
+      <div class="case-sum" id="caseSum"></div>
+      <div class="case-body">
+        <div class="case-col"><div class="case-h" id="caseInH">Input</div><div class="case-in" id="caseIn"></div><div class="case-foot"><a class="jump" id="caseJump" href="#recognition">Jump to section ↓</a></div></div>
+        <div class="case-col out"><div class="case-h out" id="caseOutH">Excerpted explanation</div><div class="case-out" id="caseOut"></div></div>
+      </div>
+    </div>
+    <figcaption><b>MapNLA names the object in the box in four of these cases and a look-alike object in the fifth.</b> Every excerpt is verbatim. The full texts also contain details that the image does not show.</figcaption>
+  </figure>
+</div>
+
+<div class="layout">
+  <nav class="toc" aria-label="Contents">
+    <h4>Contents</h4>
+    <ol>
+      <li><a href="#nla"><span>1</span>Introduction</a></li>
+      <li><a href="#method"><span>2</span>Fitting the two maps</a></li>
+      <li><a href="#recognition"><span>3</span>Naming the object</a></li>
+      <li><a href="#explore" class="sub"><span></span>Example explanations</a></li>
+      <li><a href="#replacement"><span>4</span>Changing the image</a></li>
+      <li><a href="#steering"><span>5</span>Steering the VLM</a></li>
+      <li><a href="#limits"><span>6</span>Limitations</a></li>
+      <li><a href="#cite"><span>·</span>Citation</a></li>
+    </ol>
+  </nav>
+
+  <main>
+    <!-- 1 the question -->
+    <section>
+      <div class="sec-head" id="nla">
+        <h2>Introduction</h2></div>
+      <p>A <a href="https://transformer-circuits.pub/2026/nla/">natural language autoencoder</a> has two parts. The activation verbalizer (AV) writes a short text about one activation. The activation reconstructor (AR) rebuilds the activation from that text. Anthropic released NLAs for Qwen2.5-7B-Instruct and Gemma-3-12B-IT, and each was trained on text activations of that one model.</p>
+      <figure class="fig diagram-fig">
+      <div class="diagram">
+        <div class="pipe">
+          <div class="vec"><i></i><i style="background:var(--indigo)"></i><i></i><i style="background:#c8c3d8"></i><i></i><i></i><small>activation</small></div>
+          <div class="arr"></div>
+          <div class="node"><b>AV</b><small>activation<br>verbalizer</small></div>
+          <div class="arr"></div>
+          <div class="expl"><small>Explanation</small><span id="nlaExcerpt"></span></div>
+          <div class="arr"></div>
+          <div class="node"><b>AR</b><small>activation<br>reconstructor</small></div>
+          <div class="arr"></div>
+          <div class="vec"><i></i><i style="background:var(--indigo)"></i><i></i><i style="background:#c8c3d8"></i><i></i><i></i><small>rebuilt<br>activation</small></div>
+        </div>
+      </div>
+      <figcaption><b>An NLA turns an activation into text and the text back into an activation.</b> The explanation shown is the first sentence of MapNLA's explanation for the bird.</figcaption>
+      </figure>
+      <p>We ask whether a released NLA can explain an image. A VLM turns an image into a few hundred tokens, and their activations share a residual stream with text. However, these activations originate in a vision encoder, and the VLM is usually not the model the NLA was trained on.</p>
+      <p>Without alignment, the NLA mostly cannot read them. For example, given the activation of a boxed bird in Qwen2.5-VL-7B, the Qwen NLA writes a fluent explanation about a theorem and never names the bird. We therefore test whether a learned linear alignment is enough. MapNLA fits two linear maps between the VLM and the NLA. With them, the same NLA names the bird, although its explanation still adds details the image does not show, e.g., that the dove is “flying in Tanzania”. We evaluate seven Qwen and Gemma VLMs with the two released NLAs on <span class="num" data-v="meta.n_regions" data-f="int">1,560</span> COCO regions. Our key findings are:</p>
+      <ol class="findings">
+        <li>Two linear maps fitted only on text let a frozen NLA name the boxed object in <span class="num" data-v="recog_mean.mapnla" data-f="2">75.03</span>% of regions on average, compared to <span class="num" data-v="recog_mean.unaligned" data-f="2">21.45</span>% without alignment (<a href="#recognition">Sec. 3</a>).</li>
+        <li>The explanations follow the image. After we paste a new object into the box, explanations name it in <span class="num" data-v="rep_mean.mapnla" data-f="1">52.3</span>% of regions, compared to <span class="num" data-v="rep_mean.before" data-f="1">1.6</span>% before the paste (<a href="#replacement">Sec. 4</a>).</li>
+        <li>A one-word edit to an explanation steers the VLM. The four Qwen VLMs name the intended object in <span class="num" data-v="steer_mean.mapnla" data-f="1">25.0</span>% of regions, compared to <span class="num" data-v="steer_mean.random" data-f="1">0.1</span>% for a random direction (<a href="#steering">Sec. 5</a>).</li>
+        <li>Yet, steering fails at late layers, where even a direction from a real image edit reaches at most <span class="num" data-v="gem_aligned_real" data-f="1">4.0</span>% on the Gemma VLMs, and explanations can name objects the image does not show (<a href="#limits">Sec. 6</a>).</li>
+      </ol>
+    </section>
+
+    <!-- 2 method -->
+    <section>
+      <div class="sec-head" id="method">
+        <h2>Fitting the two maps</h2></div>
+      <p>We give the same short phrase, such as “a red flag”, to the VLM and to the NLA's own model, both as text, and record the two activations. From <span class="num" data-v="meta.n_train" data-f="int">12,534</span> such pairs, ridge regression fits a linear map from the VLM's space to the NLA's space. We call it the AV-map. A second regression fits the reverse direction, the AR-map.</p>
+      <div class="wide fig-card method" id="methodFig">
+        <div class="ctl">
+          <div class="seg" role="group" aria-label="Map direction">
+            <button type="button" data-path="av" aria-pressed="true">AV-map · explain</button>
+            <button type="button" data-path="ar" aria-pressed="false">AR-map · steer</button>
+          </div>
+          <span id="methodNote">The AV-map moves a VLM vector into the NLA's space, where the frozen AV can explain it.</span>
+        </div>
+        <svg id="methodSvg" viewBox="0 0 1000 400" role="img" aria-label="Paired phrases feed the VLM and the NLA's model. The two maps connect their activation spaces."></svg>
+      </div>
+      <p>Neither fit sees an image or an explanation, and the VLM, the AV and the AR stay frozen. To explain an image region, we average the VLM's activations over the image tokens inside the box and pass the result through the AV-map to the AV.</p>
+      <div class="eq"><div class="tex" data-tex="e(I,r)=\mathrm{AV}\!\left(f_{\mathrm{AV}}\!\left(h_D(I,r)\right)\right)"></div><span class="c">Here, <span class="tex" data-tex="I"></span> is the image, <span class="tex" data-tex="r"></span> the box, <span class="tex" data-tex="h_D"></span> the pooled VLM vector, <span class="tex" data-tex="f_{\mathrm{AV}}"></span> the AV-map and <span class="tex" data-tex="e"></span> the explanation.</span></div>
+      <p>That is, whatever the map carries over from an image region, it learned from text. This suggests that, at these layers, a VLM represents an image region and a phrase describing it in related ways. We do not test this hypothesis directly.</p>
+      <aside class="note">Each fit picks its penalty on <span class="num" data-v="meta.n_val" data-f="int">1,386</span> held-out phrases. The phrases are Visual Genome region descriptions.</aside>
+    </section>
+
+    <!-- 3 RQ1 -->
+    <section>
+      <div class="sec-head" id="recognition">
+        <h2>MapNLA explanations name the object in a region</h2></div>
+      <p><b>Experiment.</b> We compare the frozen NLA with and without the AV-map on the same <span class="num" data-v="meta.n_regions" data-f="int">1,560</span> COCO regions. An explanation is correct when it names the region's COCO object or a synonym from the CHAIR vocabulary. This metric checks only that the object appears in the text, not that the rest of the text is correct. None of the evaluation images contributes a phrase to the fit.</p>
+      <p><b>Results.</b> Without alignment, the NLA names the object in only <span class="num" data-v="X.un5" data-f="1">0.5</span>% of regions on five of the six mapped VLMs. On the six mapped VLMs, the AV-map raises the mean from <span class="num" data-v="X.un6" data-f="1">11.4</span>% to <span class="num" data-v="X.map6" data-f="1">73.9</span>%. Including Gemma-3-12B, which is the Gemma NLA's own model and uses no map, the mean over all seven VLMs rises from <span class="num" data-v="recog_mean.unaligned" data-f="2">21.45</span>% to <span class="num" data-v="recog_mean.mapnla" data-f="2">75.03</span>% (+<span class="num" data-v="X.gain" data-f="2">53.58</span> points). A map fitted on shuffled pairs reaches only <span class="num" data-v="controls.shuffled" data-f="1">2.5</span>%, i.e., the gain comes from the learned pairing.</p>
+      <aside class="note">The unaligned NLA has no fitted parameters. It feeds the VLM activation to the AV unchanged when the widths match, and truncates or zero-pads it otherwise.</aside>
+      <p>On this metric, a mapped VLM is read almost as well as the NLA's own model. <span class="ref" data-vlm="gemma4b">Gemma-3-4B</span> reaches <span class="num" data-v="recog.5.mapnla.mean" data-f="2">80.71</span>% through the map, compared to <span class="num" data-v="recog.4.mapnla.mean" data-f="2">81.92</span>% for the Gemma NLA on <span class="ref" data-vlm="gemma12b">Gemma-3-12B</span>, its own model, with no map. Only <span class="ref" data-vlm="7b">Qwen2.5-VL-7B</span>, which shares its size and generation with the Qwen NLA's model, is partly readable without a map (<span class="num" data-v="recog.0.unaligned.mean" data-f="2">65.71</span>%).</p>
+      <aside class="note">Each NLA reads VLMs from its own family. The Qwen NLA (layer 20) reads the four Qwen VLMs, and the Gemma NLA (layer 32) the three Gemma VLMs. We align each VLM at a layer of about the same relative depth: <span data-v="X.layers" data-f="str">Qwen2.5-VL-7B 20, Qwen2.5-VL-3B 26, Qwen2.5-VL-32B 46, Qwen3-VL-8B 26, Gemma-3-12B 32, Gemma-3-4B 24, Gemma-4-12B 32</span>.</aside>
+      <figure class="wide fig">
+        <div class="fig-card chart" id="recogChart"></div>
+        <figcaption><b>Every mapped VLM gains.</b> Share of <span class="num" data-v="meta.n_regions" data-f="int">1,560</span> COCO regions whose explanation names the object. The two controls are means over the six mapped VLMs. Click a row to open that VLM below.</figcaption>
+      </figure>
+    </section>
+
+    <!-- 3.1 explorer -->
+    <section>
+      <div class="sec-head" id="explore" style="margin-top:48px">
+        <h3>Example explanations</h3></div>
+      <p>We show the full explanations for the bird and for <span class="num" data-v="meta.n_pick" data-f="int">24</span> test regions drawn at random, on every VLM. On Qwen2.5-VL-7B, MapNLA misses the object in <span class="num" data-v="X.miss7b" data-f="int">5</span> of these <span class="num" data-v="X.n_shown" data-f="int">25</span> regions.</p>
+      <aside class="note">Explanations use greedy decoding and stop at <span class="num" data-v="meta.max_new_tokens" data-f="int">170</span> new tokens, so many end mid-sentence.</aside>
+      <div class="wide fig-card explorer" id="explorer"></div>
+    </section>
+
+    <!-- 4 RQ2 -->
+    <section>
+      <div class="sec-head" id="replacement">
+        <h2>Explanations follow changes to the image</h2></div>
+      <p><b>Experiment.</b> An explanation could name the object from context alone, e.g., a bird on a branch. To test whether explanations follow the image, we paste a crop of a different object into the box, e.g., an airplane over the bird, and keep every other pixel fixed. We then explain the region again and ask the VLM to name the object in the box.</p>
+      <p><b>Results.</b> After the paste, explanations name the new object in <span class="num" data-v="rep_mean.mapnla" data-f="1">52.3</span>% of regions on average, compared to <span class="num" data-v="rep_mean.unaligned" data-f="1">14.5</span>% without alignment and <span class="num" data-v="rep_mean.before" data-f="1">1.6</span>% before the paste. Only <span class="num" data-v="rep_mean.keep" data-f="1">3.8</span>% still name the original object. Furthermore, explanations agree with the VLM. When the VLM itself names the pasted object, the explanation names it in <span class="num" data-v="rep_mean.vlm_new" data-f="1">81.8</span>% of regions, compared to <span class="num" data-v="rep_mean.vlm_not" data-f="1">25.0</span>% when the VLM does not (+<span class="num" data-v="X.gap" data-f="1">56.8</span> points). That is, explanations name the pasted object mostly when the VLM recognizes it.</p>
+      <aside class="note">The pasted crop comes from a box of similar shape in another COCO image. Its category is absent from the original image.</aside>
+      <figure class="wide fig">
+        <div class="fig-card explorer" id="replaceFig"></div>
+        <figcaption><b>MapNLA's explanation follows the paste.</b> Drag the divider to compare the two images. Highlights mark the words that name the new or the original object.</figcaption>
+      </figure>
+      <figure class="wide fig">
+        <div class="fig-card chart" id="repChart"></div>
+        <figcaption><b>Explanations name the pasted object far more often when the VLM names it too.</b> Left: mean of seven VLMs, with the rate before the paste as a control. Right: the same rate for MapNLA, split by the VLM's own answer.</figcaption>
+      </figure>
+    </section>
+
+    <!-- 5 RQ3 -->
+    <section>
+      <div class="sec-head" id="steering">
+        <h2>Edited explanations steer the VLM</h2></div>
+      <p><b>Experiment.</b> If an explanation describes an activation, an edited explanation should describe a different activation. We replace the object's name in the explanation, e.g., “bird” with “airplane”, and rebuild both versions through the AR and the AR-map. We add their normalized difference to every image-token activation at the aligned layer (activation addition). For other layers, we refit both maps at that layer. The image stays the same. We then ask the VLM to name the object in the box.</p>
+      <div class="eq"><div class="tex" data-tex="u=\frac{\hat h_D(e')-\hat h_D(e)}{\lVert \hat h_D(e')-\hat h_D(e)\rVert_2},\qquad a_t\leftarrow a_t+\alpha\,\lVert a_t\rVert_2\,u"></div><span class="c">Here, <span class="tex" data-tex="\hat h_D(e)=f_{\mathrm{AR}}(\mathrm{AR}(e))"></span> is the rebuilt activation in the VLM's space, <span class="tex" data-tex="e'"></span> the edited explanation, <span class="tex" data-tex="a_t"></span> the activation of image token <span class="tex" data-tex="t"></span>, and <span class="tex" data-tex="\alpha"></span> the strength relative to each token's norm.</span></div>
+      <p><b>Results.</b> At α = 1, the four Qwen VLMs name the intended object in <span class="num" data-v="steer_mean.mapnla" data-f="1">25.0</span>% of regions on average, compared to <span class="num" data-v="steer_mean.random" data-f="1">0.1</span>% for a random direction of the same strength. A direction taken from a real image edit, i.e., from pasting the object into the image, reaches <span class="num" data-v="steer_mean.real" data-f="1">28.3</span>% (<span class="num" data-v="X.realgap" data-f="1">3.3</span> points higher).</p>
+      <aside class="note">A region whose explanation never names the object has no word to replace. It counts as a failure. On Qwen2.5-VL-7B, the unaligned NLA's edits reach <span class="num" data-v="steer.0.unaligned.2" data-f="1">19.6</span>% and MapNLA's reach <span class="num" data-v="steer.0.mapnla.2" data-f="1">35.8</span>%.</aside>
+      <figure class="wide fig">
+        <div class="fig-card explorer" id="steerFig"></div>
+        <figcaption><b>Edited explanations steer the VLM toward the intended object.</b> Share of <span class="num" data-v="meta.n_regions" data-f="int">1,560</span> regions where the answer names the new object, against α. The example below the chart is one region on Qwen2.5-VL-7B at layer 20.</figcaption>
+      </figure>
+      <p>The Gemma VLMs respond only at earlier layers. At their aligned layers, even the real-image-edit direction reaches at most <span class="num" data-v="gem_aligned_real" data-f="1">4.0</span>%. At one quarter of the depth and α = 0.1, edited explanations reach <span class="num" data-v="steer.4.mapnla.0" data-f="1">27.5</span>% on Gemma-3-12B and <span class="num" data-v="steer.5.mapnla.0" data-f="1">36.2</span>% on Gemma-3-4B, but only <span class="num" data-v="steer.6.mapnla.1" data-f="1">3.7</span>% on Gemma-4-12B (α = 0.5). This may be because late layers no longer read from image tokens, which we do not test.</p>
+    </section>
+
+    <!-- 6 open -->
+    <section>
+      <div class="sec-head" id="limits">
+        <h2>Limitations</h2></div>
+      <p>First, MapNLA explanations can name objects the image does not show, as those of the released NLAs do on text. For example, the explanation of a kite describes a colorful umbrella (first figure). An explanation should therefore be verified, e.g., with the paste and edit tests above. Second, steering depends on the layer. On Qwen2.5-VL-7B at α = 1, it succeeds in <span class="num" data-v="more.layer_steer.L7" data-f="1">52.4</span>% and <span class="num" data-v="more.layer_steer.L14" data-f="1">54.7</span>% of regions at layers 7 and 14, but in <span class="num" data-v="more.layer_steer.L27" data-f="1">0.0</span>% at the last layer, where the real-image-edit direction fails too. Third, we test each NLA only with VLMs of its own family. Mapping a VLM into an NLA of another family would test whether the result holds across families.</p>
+      <p><b>Reading is robust to the data size, the layer and the input.</b> Fitting on <span class="num" data-v="X.ds_n" data-f="int">1,566</span> phrases gives <span class="num" data-v="more.datasize.1566" data-f="1">80.8</span>% object recognition on Qwen2.5-VL-7B, compared to <span class="num" data-v="more.datasize.12534" data-f="1">82.1</span>% with all <span class="num" data-v="meta.n_train" data-f="int">12,534</span>. Refitted at layers 7, 14, 21 and 27, the map reaches <span class="num" data-v="more.layers.L7" data-f="1">83.0</span>%, <span class="num" data-v="more.layers.L14" data-f="1">84.4</span>%, <span class="num" data-v="more.layers.L21" data-f="1">82.4</span>% and <span class="num" data-v="more.layers.L27" data-f="1">82.1</span>%. Pooled over a whole Flickr30k image, the CAPTURE score against human captions rises from <span class="num" data-v="more.capture.unaligned" data-f="2">12.96</span> to <span class="num" data-v="more.capture.mapnla" data-f="2">36.99</span>.</p>
+      <p>MapNLA lets researchers reuse a released NLA to inspect and edit what a VLM represents in an image region, without training a new NLA for each VLM.</p>
+    </section>
+
+    <!-- citation -->
+    <section>
+      <div class="sec-head" id="cite"><p class="eyebrow">Citation</p></div>
+      <div class="bib" id="bib"><button type="button" id="copyBib">Copy</button>@misc{nguyen2026mapnla,
+  title  = {Can Natural Language Autoencoders Verbalize Visual Activations?},
+  author = {Nguyen, Khai-Nguyen and Agarwal, Chirag},
+  year   = {2026},
+  note   = {arXiv identifier added at release}
+}</div>
+    </section>
+  </main>
+</div>
+
+<footer>
+  <div class="foot-in">
+    <div><div class="word">Aikyam Lab</div><div class="deva">ऐक्यम् — Oneness · University of Virginia</div></div>
+    <p>MapNLA is a project of <a href="https://chirag-agarwall.github.io/">Aikyam Lab</a> at the University of Virginia.</p>
+  </div>
+</footer>
+<div class="tip" id="tip"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
